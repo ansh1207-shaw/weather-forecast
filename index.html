@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Interactive weather app with stunning 3D particle effects">
+    <meta name="author" content="Weather Location App">
+    <title>Weather Location - Interactive 3D Weather Effects</title>
+    <link rel="icon" href="./icon.png" type="image/png">
+    <link rel="stylesheet" href="./style.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" crossorigin="anonymous"></script>
+    <script>
+      // Fallback Three.js loading
+      window.addEventListener('load', function() {
+        if (typeof THREE === 'undefined') {
+          console.warn('Primary Three.js CDN failed, trying backup...');
+          var backup = document.createElement('script');
+          backup.src = 'https://unpkg.com/three@0.128.0/build/three.min.js';
+          backup.crossOrigin = 'anonymous';
+          document.head.appendChild(backup);
+        }
+      });
+    </script>
+  </head>
+  <body>
+    <canvas id="weather-canvas"></canvas>
+    <div class="locfinder">
+      <div class="weather">Weather Details:</div>
+      <div class="cards">
+          <p class="locName">Location:
+          </p>
+          <div class="loc">
+            <p class="lat"></p>
+            <p class="long"></p>
+          </div>
+        <p class="feel">Feels Like:</p>
+        <div class="minMax">
+          <p class="min">Temp Min:</p>
+          <p class="max">Temp Max:</p>
+        </div>
+        <div class="windHumid">
+          <p class="humid">Humidity:</p>
+          <p class="wind">Wind Speed:</p>
+        </div>
+        <p class="clouds">Clouds:</p>
+        <p class="imgg"></p>
+        <button class="mapme"> Locate Me On Map</button>
+        <p class="date">Date:</p>
+      </div>
+    </div>
+    <div class="upcoming weather">Upcoming Week Weather Details:</div>
+    <div class="week">
+      <div class="card one">
+        <p class="time">Tomorrow</p> <hr>
+        <p class="willfeel">feels</p>
+        <p class="willmin">min</p>
+        <p class="willmax">max</p>
+        <p class="willhumid">humidity</p>
+        <p class="willcloud">clouds</p>
+      </div>
+      <div class="card two" >
+        <p class="time">date</p><hr>
+        <p class="willfeel">feels</p>
+        <p class="willmin">min</p>
+        <p class="willmax">max</p>
+        <p class="willhumid">humidity</p>
+        <p class="willcloud">clouds</p>
+      </div>
+      <div class="card three">
+        <p class="time">date</p><hr>
+        <p class="willfeel">feels</p>
+        <p class="willmin">min</p>
+        <p class="willmax">max</p>
+        <p class="willhumid">humidity</p>
+        <p class="willcloud">clouds</p>
+      </div>
+
+      <div class="card four">
+        <p class="time">date</p><hr>
+        <p class="willfeel">feels</p>
+        <p class="willmin">min</p>
+        <p class="willmax">max</p>
+        <p class="willhumid">humidity</p>
+        <p class="willcloud">clouds</p>
+      </div>
+
+      <div class="card five">
+        <p class="time">date</p><hr>
+        <p class="willfeel">feels</p>
+        <p class="willmin">min</p>
+        <p class="willmax">max</p>
+        <p class="willhumid">humidity</p>
+        <p class="willcloud">clouds</p>
+      </div>
+
+
+    </div>
+
+    <script src="./findMe.js"></script>
+    <script src="./weatherEffects.js"></script>
+    
+    <!-- Debug info for deployment -->
+    <script>
+      console.log('Page loaded, checking resources...');
+      console.log('Three.js available:', typeof THREE !== 'undefined');
+      console.log('Canvas element exists:', !!document.getElementById('weather-canvas'));
+    </script>
+  </body>
+</html>
